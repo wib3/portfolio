@@ -20,7 +20,7 @@ Backend Engineer (Go/Python) | Learn2Earn NG | SQLite, PostgreSQL, REST APIs, HM
 ```
 I build backend systems that stay correct when the queue gets long.
 
-I work mainly in Go and Python, with TypeScript when the interface matters. I built ApexWash, a multi-tenant laundry operations platform in Go and SQLite that runs live on Render, with bcrypt authentication, HMAC-SHA256-signed sessions, IDOR-protected receipts and a protected JSON API. I also built Sntino Cleaners on Next.js and Supabase, worked on a hospital information system covering 12+ modules with Go and FastAPI, and contributed to CampusFlow, a Python helpdesk with a tested priority engine.
+I work mainly in Go and Python, with TypeScript when the interface matters. I built ApexWash, a multi-tenant laundry operations platform in Go and SQLite that runs live on Render, with bcrypt authentication, HMAC-SHA256-signed sessions, IDOR-protected receipts and a protected JSON API. I also built Sntino Cleaners, a dry-cleaning platform with a Next.js 15 front end, a Go REST API and a Python worker on Supabase/Postgres, worked on a hospital information system covering 12+ modules with Go and FastAPI, and contributed to CampusFlow, a Python helpdesk with a tested priority engine.
 
 I care about the parts that don't demo well: validation, session security, database schemas, CSV exports and tests that run without a database. My public repos run GitHub Actions CI, and ApexWash is documented with an OpenAPI contract, schema and API walkthrough.
 
@@ -50,9 +50,10 @@ modules and collaborative projects instead of "Learning software development".
 - 14 unit/HTTP integration tests against in-memory SQLite; CI on every push and pull request.
 - Live: https://apexwash.onrender.com · Code: https://github.com/wib3/apexwash
 
-**Sntino Cleaners** — Next.js 15, React 19, TypeScript, Supabase
-- Customer accounts, online booking, customer/admin dashboards and email notifications for order status changes.
-- Postgres schema with Row Level Security and five SQL migrations; Vitest unit tests; GitHub Actions CI.
+**Sntino Cleaners** — Next.js 15, Go, Python, Supabase
+- Dry-cleaning platform with a Next.js 15 front end, a Go REST API (chi, pgx, JWT auth) and a Python email worker, backed by Supabase/Postgres.
+- Customer accounts, online booking, customer/admin dashboards and status-change email notifications.
+- Postgres schema with Row Level Security and five SQL migrations; 41 Vitest tests; CI covers the web app, Go API and Python worker.
 - Code: https://github.com/wib3/sntino
 
 **CampusFlow** — Python, JSON storage, unittest

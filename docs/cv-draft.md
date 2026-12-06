@@ -31,10 +31,11 @@ database design, Next.js front ends and GitHub Actions CI.
 
 ### Sntino Cleaners — dry-cleaning business platform
 
-*Next.js 15, React 19, TypeScript, Supabase, PostgreSQL* · [Code](https://github.com/wib3/sntino)
+*Next.js 15, Go, Python, Supabase/PostgreSQL* · [Code](https://github.com/wib3/sntino)
 
-- Customer accounts, online booking, customer and admin dashboards, and email notifications on order status changes.
-- Postgres schema with Row Level Security and five SQL migrations; Vitest unit tests; GitHub Actions CI for lint, typecheck and tests.
+- Built a customer-facing booking platform with a Next.js 15 front end, a Go REST API (chi, pgx, JWT authentication) and a Python email worker.
+- Designed the Postgres schema with Row Level Security and five SQL migrations; added 41 Vitest tests.
+- GitHub Actions CI covers the web app (lint, typecheck, tests), the Go API (vet, build) and the Python worker (dependency install, compile).
 
 ### Hospital Management System — private team project
 

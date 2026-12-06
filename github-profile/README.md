@@ -9,7 +9,8 @@ operations platform in Go and SQLite, with HMAC-signed sessions, a protected JSO
 API and 14 Go tests.
 
 **Currently building:** [Sntino Cleaners](https://github.com/wib3/sntino) — a
-dry-cleaning platform on Next.js 15 and Supabase with Row Level Security.
+dry-cleaning platform with a Next.js 15 front end, a Go REST API and a Python
+worker on Supabase/Postgres.
 
 **Toolbox:** Go · Python · TypeScript · SQLite · PostgreSQL · Supabase · Next.js
 · FastAPI · Docker · Linux · GitHub Actions
