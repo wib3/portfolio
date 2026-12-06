@@ -34,9 +34,10 @@ git -C /home/sntino/campusflow-roland push -u origin profile-readiness
 ```
 
 - ApexWash and CampusFlow: merge into `main`.
-- Sntino: the branch is based on `main`, not your active
-  `feature/go-python-stack`. Merge it into `main` first; the feature branch can
-  be rebased or merged separately later.
+- Sntino: the branch was rebased onto the current `origin/main`, which already
+  includes the Go/Python stack merge. Merging this PR adds the three-job CI
+  workflow. Your local `main` is five commits behind; run
+  `git switch main && git pull` when convenient.
 - After merging, the README badges and the portfolio links to `main` resolve.
 
 ## 3. GitHub profile
