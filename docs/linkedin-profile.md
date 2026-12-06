@@ -45,7 +45,7 @@ February 2026 – Present · Nigeria
 ## Education
 
 - **BYU-Pathway Worldwide** — B.S. Software Development, in progress (October 2026 – October 2029, virtual)
-- **Secondary education** — completed
+- **Federal Government College, Otobi** — Senior Secondary School Certificate (SSCE, WAEC), 2023
 
 ### Projects (add as a separate section if the training entry should stay short)
 
