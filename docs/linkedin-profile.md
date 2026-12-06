@@ -32,15 +32,20 @@ Open to backend and full-stack engineering roles. The fastest way to see how I w
 Use your real title and dates. The review specifically asked for technologies,
 modules and collaborative projects instead of "Learning software development".
 
-### Learn2Earn NG — Backend Engineering Trainee
+### Learn2Earn NG — Junior Software Engineer
 
-`[Month Year] – [Month Year or Present]` · `[Remote / City]`
+February 2026 – Present · Nigeria
 
 - Completed backend modules in Go and Python, covering HTTP services, relational database design, authentication and automated testing.
 - Built ApexWash, a multi-tenant laundry operations platform in Go and SQLite, and deployed it to Render with environment-based configuration.
 - Implemented bcrypt password hashing, HMAC-SHA256 signed HttpOnly session cookies, IDOR-protected receipts and a protected JSON API, covered by 14 Go tests.
 - Collaborated on CampusFlow, a Python CLI helpdesk, implementing ticket validation, automatic priority scoring, JSON persistence and a 45-test unittest suite.
 - Added GitHub Actions CI (gofmt, go vet, go test -race, go build) and documented the ApexWash API with OpenAPI and a reproducible walkthrough.
+
+## Education
+
+- **BYU-Pathway Worldwide** — Degree program, in progress (virtual)
+- **Secondary education** — completed
 
 ### Projects (add as a separate section if the training entry should stay short)
 

@@ -54,16 +54,18 @@ database design, Next.js front ends and GitHub Actions CI.
 
 ## Experience
 
-### Learn2Earn NG — Backend Engineering Trainee
+### Junior Software Engineer — Learn2Earn NG
 
-`[Month Year] – [Month Year or Present]` · `[Remote / City]`
+February 2026 – Present · Nigeria
 
 - Completed backend modules in Go and Python covering HTTP services, relational databases, authentication and automated testing.
 - Built and deployed the projects above; added CI and API documentation so the implementations can be verified.
 
 ## Education
 
-`[Degree / Diploma]`, `[Institution]` — `[Year]`
+**BYU-Pathway Worldwide** — Degree program, in progress (virtual)
+
+**Secondary education** — completed
 
 ## Links
 
@@ -73,5 +75,5 @@ database design, Next.js front ends and GitHub Actions CI.
 
 ---
 
-*Keep this to one page when exporting to PDF. Delete sections that do not apply,
-and replace every bracketed placeholder with real information.*
+*Keep this to one page when exporting to PDF. Replace bracketed placeholders
+with real information if you add any.*

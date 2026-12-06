@@ -72,10 +72,11 @@ https://github.com/wib3/portfolio. Netlify builds and publishes `public/` from
 
 ## 6. CV
 
-- [ ] Fill the placeholders in [`cv-draft.md`](cv-draft.md): dates, institution, degree, portfolio and LinkedIn URLs.
-- [ ] Export to a one-page PDF.
-- [ ] Check every link in the PDF actually works.
-- [ ] Make sure testing, authentication, schema design and deployment each appear at least once.
+- [x] Fill dates and education in [`cv-draft.md`](cv-draft.md); no placeholders remain.
+- [x] Export to a one-page A4 PDF: `/home/sntino/Documents/Wealth-Ibe-CV.pdf` (kept local, not committed).
+- [x] Check the embedded links; ApexWash docs links resolve after PR #1 merges.
+- [x] Confirm testing, authentication, schema design and deployment each appear.
+- [ ] Review the PDF once more before uploading it to the submission form.
 
 ## 7. Final reviewer simulation
 
