@@ -548,10 +548,28 @@
 
   .project-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 18px;
     margin-top: 18px;
   }
+  .also-built {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+    margin: 18px 0 0;
+    color: var(--faint);
+    font-size: .82rem;
+    line-height: 1.6;
+  }
+  .also-built .mono-label { color: var(--brass); }
+  .also-built a {
+    color: var(--muted);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 3px;
+  }
+  .also-built a:hover { color: var(--paper); }
 
   .status {
     display: inline-flex;
@@ -786,8 +804,8 @@
   <section id="work" class="section wrap" aria-labelledby="work-title">
     <div class="section-head">
       <p class="eyebrow">Selected work</p>
-      <h2 id="work-title">Five builds, four domains.</h2>
-      <p class="section-note">Laundry operations, hospital records, support queues, and a language that needs preserving.</p>
+      <h2 id="work-title">Four builds, three domains.</h2>
+      <p class="section-note">Laundry operations, hospital records, and a language that needs preserving.</p>
     </div>
 
     <article class="project featured">
@@ -871,25 +889,14 @@
         </ul>
         <p class="proof"><span>Private community repository</span><span>Language documentation</span></p>
       </article>
-
-      <article class="project">
-        <div class="project-top">
-          <span class="status status-team"><i aria-hidden="true"></i>Team project</span>
-          <p class="mono-label">CLI helpdesk</p>
-        </div>
-        <h3>CampusFlow</h3>
-        <p class="project-desc">A Python command-line helpdesk for campus IT: ticket creation, automatic priority scoring, assignment, lifecycle tracking and reporting — with JSON storage and a unit-test suite.</p>
-        <ul class="chips" aria-label="Stack">
-          <li>Python</li>
-          <li>JSON storage</li>
-          <li>Tests</li>
-        </ul>
-        <p class="proof"><span>45 unittest tests</span><span>GitHub Actions CI</span></p>
-        <div class="project-links">
-          <a class="arrow-link quiet" href="https://github.com/wib3/campusflow-roland" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
     </div>
+
+    <p class="also-built">
+      <span class="mono-label">Also built</span>
+      <span><a href="https://github.com/wib3/campusflow-roland" target="_blank" rel="noopener">CampusFlow</a> — Python helpdesk with a 45-test suite</span>
+      <span>go-reloaded</span>
+      <span>Abacus Calculator</span>
+    </p>
   </section>
 
   <section id="apexwash" class="section wrap" aria-labelledby="case-title">
