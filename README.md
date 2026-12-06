@@ -8,7 +8,9 @@ required to edit.
 ## Files
 
 - `index.html` — the page itself. This is the source you edit.
-- `build.sh` — wraps the page into a standalone document at `public/index.html`.
+- `assets/portrait.jpg` — the About-section portrait (cropped square, optimized).
+- `build.sh` — wraps the page into a standalone document at `public/index.html` and copies `assets/` to `public/assets/`.
+- `netlify.toml` — Netlify build settings (run `sh build.sh`, publish `public/`).
 - `public/index.html` — generated; deploy this file (or the `public/` folder).
 - `docs/linkedin-profile.md` — ready-to-paste LinkedIn headline, About and experience bullets.
 - `docs/cv-draft.md` — one-page CV draft with placeholders.
@@ -33,11 +35,13 @@ Or just open `public/index.html` in a browser.
 
 ## Deploy
 
-- **GitHub Pages:** every push to `main` runs
-  [`.github/workflows/pages.yml`](.github/workflows/pages.yml), which rebuilds
-  `public/index.html` and deploys it to https://wib3.github.io/portfolio/.
-- **Netlify / Cloudflare Pages / Vercel:** drag `public/` into the dashboard, or
-  set the publish directory to `public` with no build command.
+- **Netlify:** connect the GitHub repository; `netlify.toml` runs `sh build.sh`
+  and publishes `public/`. Deploys on every push to `main`.
+- **GitHub Pages:** every push to `main` also runs
+  [`.github/workflows/pages.yml`](.github/workflows/pages.yml), which deploys to
+  https://wib3.github.io/portfolio/ (kept as a mirror until Netlify is verified).
+- **Other static hosts:** drag `public/` into the dashboard, or set the publish
+  directory to `public` with no build command.
 
 ## Editing notes
 

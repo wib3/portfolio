@@ -590,6 +590,32 @@
   .about-copy h2 { max-width: 22ch; }
   .about-copy p { margin: 0; max-width: 56ch; color: var(--muted); line-height: 1.7; }
   .about-copy p strong { color: var(--paper); font-weight: 500; }
+  .about-side { display: grid; gap: 28px; align-content: start; min-width: 0; }
+  .portrait {
+    margin: 0;
+    max-width: 320px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--ink-2);
+  }
+  .portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    filter: saturate(.92) contrast(1.03);
+  }
+  .portrait figcaption {
+    padding: 9px 12px;
+    border-top: 1px solid var(--line-soft);
+    font-family: var(--mono);
+    font-size: .6rem;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
   .toolbox { margin: 0; border-top: 1px solid var(--line); align-self: start; }
   .toolbox-title { margin: 0 0 4px; padding-top: 14px; }
   .toolbox dl { margin: 0; }
@@ -954,18 +980,25 @@ HTTP <span class="ok">200</span>
       <p>The unglamorous parts are the ones I care about — <strong>validation, sessions, printable receipts, CSV exports, tests that run without a database.</strong> That's usually where software earns trust.</p>
     </div>
 
-    <div class="toolbox">
-      <p class="mono-label toolbox-title">Toolbox</p>
-      <dl>
-        <div><dt>Languages</dt><dd>Go · Python · TypeScript · SQL</dd></div>
-        <div><dt>Web</dt><dd>Next.js 15 · React 19 · Tailwind CSS</dd></div>
-        <div><dt>Data</dt><dd>PostgreSQL · SQLite · Supabase · RLS</dd></div>
-        <div><dt>Interfaces</dt><dd>REST · JSON APIs · HL7 / FHIR</dd></div>
-        <div><dt>Security</dt><dd>HMAC sessions · JWT · Row Level Security</dd></div>
-        <div><dt>Testing</dt><dd>go test / httptest · Vitest · unittest</dd></div>
-        <div><dt>CI</dt><dd>GitHub Actions</dd></div>
-        <div><dt>Operations</dt><dd>Linux · Docker · Git</dd></div>
-      </dl>
+    <div class="about-side">
+      <figure class="portrait">
+        <img src="assets/portrait.jpg" alt="Portrait of Wealth Ibe" width="640" height="640">
+        <figcaption>Wealth Ibe · Nigeria</figcaption>
+      </figure>
+
+      <div class="toolbox">
+        <p class="mono-label toolbox-title">Toolbox</p>
+        <dl>
+          <div><dt>Languages</dt><dd>Go · Python · TypeScript · SQL</dd></div>
+          <div><dt>Web</dt><dd>Next.js 15 · React 19 · Tailwind CSS</dd></div>
+          <div><dt>Data</dt><dd>PostgreSQL · SQLite · Supabase · RLS</dd></div>
+          <div><dt>Interfaces</dt><dd>REST · JSON APIs · HL7 / FHIR</dd></div>
+          <div><dt>Security</dt><dd>HMAC sessions · JWT · Row Level Security</dd></div>
+          <div><dt>Testing</dt><dd>go test / httptest · Vitest · unittest</dd></div>
+          <div><dt>CI</dt><dd>GitHub Actions</dd></div>
+          <div><dt>Operations</dt><dd>Linux · Docker · Git</dd></div>
+        </dl>
+      </div>
     </div>
   </section>
 

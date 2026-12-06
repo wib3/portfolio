@@ -3,6 +3,10 @@
 set -eu
 cd "$(dirname "$0")"
 mkdir -p public
+if [ -d assets ]; then
+  mkdir -p public/assets
+  cp -R assets/. public/assets/
+fi
 {
   printf '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
   printf '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
