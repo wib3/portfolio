@@ -1,0 +1,824 @@
+<title>Wealth Ibe</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Design plan
+     Layout:  a systems dossier — ink canvas, hairline rules, mono labels,
+              project entries laid out like a well-kept operations ledger.
+     Color:   cool ink neutrals + warm paper text + brass accent;
+              semantic status colors for live / build / community / team.
+     Type:    Bricolage Grotesque (display), IBM Plex Sans (body),
+              IBM Plex Mono (labels, data, actions).
+  */
+  :root {
+    color-scheme: dark;
+    --ink: #0b0d11;
+    --ink-2: #10141a;
+    --ink-3: #161b23;
+    --line: #242b36;
+    --line-soft: rgba(233, 230, 223, .07);
+    --panel-line: #2c3440;
+    --card-line-hover: #3a4453;
+    --paper: #e9e6df;
+    --muted: #9aa3af;
+    --faint: #7e8794;
+    --brass: #e0ad55;
+    --brass-bright: #eec074;
+    --brass-wash: rgba(224, 173, 85, .1);
+    --brass-line: rgba(224, 173, 85, .3);
+    --brass-underline: rgba(224, 173, 85, .26);
+    --live: #6fcf97;
+    --live-line: rgba(111, 207, 151, .3);
+    --live-glow: rgba(111, 207, 151, .35);
+    --community: #8fb4e8;
+    --community-line: rgba(143, 180, 232, .3);
+    --done: #8b94a1;
+    --btn-ink: #171006;
+    --display: "Bricolage Grotesque", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --max: 1120px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background-color: var(--ink);
+    background-image:
+      radial-gradient(1100px 620px at 88% -8%, rgba(224, 173, 85, .06), transparent 62%),
+      radial-gradient(820px 540px at -8% 42%, rgba(143, 180, 232, .035), transparent 62%);
+    background-attachment: fixed, fixed;
+    background-repeat: no-repeat, no-repeat;
+    color: var(--paper);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Paints the safe-area strip above the sticky header. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: var(--ink);
+  }
+  ::selection { background: rgba(224, 173, 85, .28); color: var(--paper); }
+  a { color: inherit; }
+  img, svg { max-width: 100%; }
+  .wrap { width: 100%; max-width: var(--max); margin-inline: auto; min-width: 0; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 20;
+    background: rgba(11, 13, 17, .82);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    min-height: 68px;
+    padding-block: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; flex: none; }
+  .monogram {
+    width: 34px; height: 34px;
+    display: grid; place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--ink-3);
+    color: var(--brass);
+    font-family: var(--mono);
+    font-size: .72rem;
+    font-weight: 500;
+    letter-spacing: .06em;
+  }
+  .brand-name {
+    display: block;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: .98rem;
+    letter-spacing: -.01em;
+    line-height: 1.1;
+  }
+  .brand-sub {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--mono);
+    font-size: .6rem;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .site-nav { margin-left: auto; display: flex; align-items: center; gap: clamp(14px, 2.4vw, 30px); }
+  .site-nav a, .gh-link {
+    font-family: var(--mono);
+    font-size: .68rem;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 6px 0;
+    transition: color .18s ease;
+  }
+  .site-nav a:hover, .gh-link:hover { color: var(--paper); }
+  .gh-link { color: var(--brass); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .gh-link:hover { color: var(--brass-bright); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr);
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+    padding-block: clamp(3.8rem, 9vw, 6.6rem) clamp(2.8rem, 6vw, 4.4rem);
+  }
+  .hero-copy { display: grid; gap: 20px; min-width: 0; }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-family: var(--mono);
+    font-size: .68rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--brass);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 24px; height: 1px;
+    flex: none;
+    background: var(--brass);
+    opacity: .75;
+  }
+  .hero h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(3.3rem, 9vw, 6.6rem);
+    line-height: .92;
+    letter-spacing: -.035em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .hero h1 .accent { color: var(--brass); }
+  .hero-lede {
+    margin: 0;
+    max-width: 34ch;
+    font-size: clamp(1.05rem, 1.5vw, 1.22rem);
+    line-height: 1.55;
+  }
+  .hero-sub { margin: 0; max-width: 42ch; color: var(--muted); font-size: .95rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 6px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 11px 18px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-family: var(--mono);
+    font-size: .72rem;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+  }
+  .btn-primary { background: var(--brass); border-color: var(--brass); color: var(--btn-ink); }
+  .btn-primary:hover { background: var(--brass-bright); border-color: var(--brass-bright); }
+  .btn-ghost { background: transparent; border-color: var(--line); color: var(--paper); }
+  .btn-ghost:hover { border-color: var(--brass-line); color: var(--brass); }
+  #copy-email { min-width: 132px; }
+
+  .dossier {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    gap: 16px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background:
+      linear-gradient(180deg, var(--brass-wash), transparent 48%),
+      var(--ink-2);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, .35);
+  }
+  .dossier::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--brass-line), transparent);
+  }
+  .dossier-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .mono-label {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: .62rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .dossier-now strong {
+    display: block;
+    font-family: var(--display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+  }
+  .dossier-now span { display: block; margin-top: 3px; color: var(--muted); font-size: .88rem; }
+  .dossier dl { margin: 0; }
+  .dossier dl > div {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr);
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  .dossier dt {
+    font-family: var(--mono);
+    font-size: .6rem;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--faint);
+    padding-top: 2px;
+  }
+  .dossier dd { margin: 0; font-size: .88rem; color: var(--paper); }
+  .dossier-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: .68rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--brass);
+    text-decoration: none;
+    border-bottom: 1px solid var(--brass-underline);
+    padding-bottom: 2px;
+    justify-self: start;
+    transition: color .18s ease, border-color .18s ease;
+  }
+  .dossier-link:hover { color: var(--brass-bright); border-color: var(--brass-bright); }
+
+  .stack-strip {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 26px;
+    margin: 0;
+    padding: 15px 0;
+    border-block: 1px solid var(--line-soft);
+    font-family: var(--mono);
+    font-size: .64rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .stack-strip li { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+  .stack-strip li::before {
+    content: "";
+    width: 4px; height: 4px;
+    flex: none;
+    background: var(--brass);
+    opacity: .65;
+  }
+
+  /* ---------- Sections ---------- */
+  .section { padding-block: clamp(4rem, 8vw, 6.5rem); scroll-margin-top: 88px; }
+  .section-head {
+    display: grid;
+    gap: 14px;
+    max-width: 660px;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .section-head h2, .about-copy h2, .contact-copy h2 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+    line-height: 1.08;
+    letter-spacing: -.025em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .section-note { margin: 0; max-width: 55ch; color: var(--muted); font-size: .95rem; }
+
+  /* ---------- Work ---------- */
+  .project {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    padding: clamp(22px, 3vw, 28px);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--ink-2);
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  .project:not(.featured):hover { border-color: var(--card-line-hover); transform: translateY(-2px); }
+  .project.featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
+    gap: clamp(24px, 5vw, 56px);
+    padding: clamp(24px, 4vw, 44px);
+    border-color: var(--panel-line);
+    background:
+      radial-gradient(620px 280px at 0% 0%, var(--brass-wash), transparent 70%),
+      var(--ink-2);
+  }
+  .project-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .project-side {
+    min-width: 0;
+    padding-left: clamp(20px, 3vw, 36px);
+    border-left: 1px solid var(--line-soft);
+  }
+  .project-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 14px; }
+  .project h3 {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(1.45rem, 2.6vw, 2rem);
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    font-weight: 600;
+  }
+  .project-grid .project h3 { font-size: 1.4rem; }
+  .project-desc { margin: 0; max-width: 62ch; color: var(--muted); font-size: .94rem; line-height: 1.62; }
+  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; margin: 4px 0 0; padding: 0; }
+  .chips li {
+    padding: 5px 9px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, .015);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: .65rem;
+    letter-spacing: .02em;
+    white-space: nowrap;
+  }
+  .project-links { display: flex; flex-wrap: wrap; gap: 20px; margin-top: auto; padding-top: 8px; }
+  .arrow-link {
+    font-family: var(--mono);
+    font-size: .67rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--brass);
+    text-decoration: none;
+    border-bottom: 1px solid var(--brass-underline);
+    padding-bottom: 2px;
+    transition: color .18s ease, border-color .18s ease;
+  }
+  .arrow-link:hover { color: var(--brass-bright); border-color: var(--brass-bright); }
+  .arrow-link.quiet { color: var(--muted); border-color: var(--line); }
+  .arrow-link.quiet:hover { color: var(--paper); border-color: var(--muted); }
+
+  .spec-list { list-style: none; display: grid; gap: 0; margin: 12px 0 0; padding: 0; }
+  .spec-list li {
+    display: flex;
+    gap: 11px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line-soft);
+    font-size: .86rem;
+    line-height: 1.5;
+    color: var(--paper);
+  }
+  .spec-list li::before {
+    content: "";
+    width: 5px; height: 5px;
+    flex: none;
+    margin-top: .52em;
+    background: var(--brass);
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 18px;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 9px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .02);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: .62rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .status i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+  .status-live { color: var(--live); border-color: var(--live-line); }
+  .status-live i { animation: status-pulse 2.6s ease-in-out infinite; }
+  .status-build { color: var(--brass); border-color: var(--brass-line); }
+  .status-community { color: var(--community); border-color: var(--community-line); }
+  .status-team { color: var(--done); }
+  @keyframes status-pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--live-glow); }
+    50% { opacity: .55; box-shadow: 0 0 0 4px rgba(111, 207, 151, 0); }
+  }
+
+  /* ---------- About ---------- */
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+    gap: clamp(2rem, 6vw, 5rem);
+  }
+  .about-copy { display: grid; gap: 16px; align-content: start; }
+  .about-copy h2 { max-width: 22ch; }
+  .about-copy p { margin: 0; max-width: 56ch; color: var(--muted); line-height: 1.7; }
+  .about-copy p strong { color: var(--paper); font-weight: 500; }
+  .toolbox { margin: 0; border-top: 1px solid var(--line); align-self: start; }
+  .toolbox-title { margin: 0 0 4px; padding-top: 14px; }
+  .toolbox dl { margin: 0; }
+  .toolbox dl > div {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 16px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .toolbox dt {
+    font-family: var(--mono);
+    font-size: .62rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--faint);
+    padding-top: 2px;
+  }
+  .toolbox dd { margin: 0; font-size: .9rem; color: var(--paper); }
+
+  /* ---------- Contact ---------- */
+  .contact-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    gap: clamp(28px, 5vw, 60px);
+    align-items: center;
+    padding: clamp(26px, 5vw, 48px);
+    border: 1px solid var(--panel-line);
+    border-radius: 16px;
+    background:
+      radial-gradient(700px 320px at 100% 0%, var(--brass-wash), transparent 65%),
+      var(--ink-2);
+  }
+  .contact-copy { display: grid; gap: 14px; }
+  .contact-copy h2 { max-width: 20ch; }
+  .contact-copy p { margin: 0; max-width: 46ch; color: var(--muted); font-size: .95rem; }
+  .contact-side { display: grid; gap: 16px; justify-items: start; min-width: 0; width: 100%; }
+  .email-text {
+    display: inline-block;
+    max-width: 100%;
+    padding: 10px 12px;
+    border: 1px dashed var(--line);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, .2);
+    font-family: var(--mono);
+    font-size: .92rem;
+    color: var(--paper);
+    overflow-wrap: anywhere;
+  }
+  .contact-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+  .contact-meta { margin: 0; font-family: var(--mono); font-size: .64rem; letter-spacing: .13em; text-transform: uppercase; color: var(--faint); }
+
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 24px;
+    padding-block: 26px 46px;
+    border-top: 1px solid var(--line-soft);
+    color: var(--faint);
+    font-size: .8rem;
+  }
+  .site-footer .mono-label { font-size: .6rem; padding-top: 3px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; align-items: start; }
+    .dossier { max-width: 540px; }
+    .project.featured { grid-template-columns: 1fr; }
+    .project-side {
+      padding-left: 0;
+      padding-top: 20px;
+      border-left: 0;
+      border-top: 1px solid var(--line-soft);
+    }
+    .about { grid-template-columns: 1fr; }
+    .contact-panel { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .gh-link { display: none; }
+    .project-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .header-inner { min-height: 60px; gap: 14px; }
+    .brand-sub { display: none; }
+    .brand-name { font-size: .9rem; }
+    .site-nav { gap: 14px; }
+    .site-nav a { font-size: .6rem; letter-spacing: .1em; }
+    .hero h1 { font-size: clamp(3rem, 15vw, 4.2rem); }
+    .stack-strip { gap: 9px 18px; }
+    .project.featured { padding: 22px; }
+    .toolbox dl > div { grid-template-columns: 88px minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+    }
+  }
+</style>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Wealth Ibe — back to top">
+      <span class="monogram" aria-hidden="true">WI</span>
+      <span>
+        <span class="brand-name">Wealth Ibe</span>
+        <span class="brand-sub">Backend engineer</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="gh-link" href="https://github.com/wib3" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Backend &amp; full-stack engineer</p>
+      <h1 id="hero-title">Wealth Ibe<span class="accent">.</span></h1>
+      <p class="hero-lede">I build the software behind orders, tickets and patient records — the parts that have to stay correct when the queue gets long.</p>
+      <p class="hero-sub">Mostly Go, Python and TypeScript. SQLite, Postgres, and the occasional legacy CSV.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#work">See the work <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+
+    <aside class="dossier" aria-label="Quick facts">
+      <div class="dossier-head">
+        <p class="mono-label">Now</p>
+        <span class="status status-live"><i aria-hidden="true"></i>Shipping</span>
+      </div>
+      <p class="dossier-now"><strong>ApexWash v4</strong><span>Laundry operations, live</span></p>
+      <dl>
+        <div><dt>Focus</dt><dd>APIs, data models, auth</dd></div>
+        <div><dt>Stack</dt><dd>Go · Python · TypeScript</dd></div>
+        <div><dt>Base</dt><dd>Nigeria — WAT (UTC+1)</dd></div>
+      </dl>
+      <a class="dossier-link" href="https://apexwash.onrender.com" target="_blank" rel="noopener">Visit the live app <span aria-hidden="true">↗</span></a>
+    </aside>
+  </section>
+
+  <ul class="stack-strip wrap" aria-label="Tools and platforms">
+    <li>Go</li>
+    <li>Python / FastAPI</li>
+    <li>TypeScript / React</li>
+    <li>Next.js</li>
+    <li>SQLite</li>
+    <li>PostgreSQL</li>
+    <li>Supabase</li>
+    <li>Docker</li>
+    <li>Linux</li>
+  </ul>
+
+  <section id="work" class="section wrap" aria-labelledby="work-title">
+    <div class="section-head">
+      <p class="eyebrow">Selected work</p>
+      <h2 id="work-title">Five builds, four domains.</h2>
+      <p class="section-note">Laundry operations, hospital records, support queues, and a language that needs preserving.</p>
+    </div>
+
+    <article class="project featured">
+      <div class="project-main">
+        <div class="project-top">
+          <span class="status status-live"><i aria-hidden="true"></i>Live</span>
+          <p class="mono-label">Multi-tenant operations platform</p>
+        </div>
+        <h3>ApexWash</h3>
+        <p class="project-desc">A laundry order management platform in Go, backed by SQLite: dynamic pricing, customer and staff portals, online bookings and walk-ins, payment tracking, printable receipts and a protected JSON API. It runs as a live product, not a demo.</p>
+        <ul class="chips" aria-label="Stack">
+          <li>Go</li>
+          <li>SQLite</li>
+          <li>HMAC sessions</li>
+          <li>REST API</li>
+        </ul>
+        <div class="project-links">
+          <a class="arrow-link" href="https://apexwash.onrender.com" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
+          <a class="arrow-link quiet" href="https://github.com/wib3/apexwash" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="project-side">
+        <p class="mono-label">Inside v4</p>
+        <ul class="spec-list">
+          <li>HMAC-SHA256 sessions for staff and customers</li>
+          <li>IDOR-protected, printable digital receipts</li>
+          <li>Paid / unpaid tracking with CSV export</li>
+          <li>One-click WhatsApp status alerts</li>
+        </ul>
+      </div>
+    </article>
+
+    <div class="project-grid">
+      <article class="project">
+        <div class="project-top">
+          <span class="status status-build"><i aria-hidden="true"></i>In build</span>
+          <p class="mono-label">Business web app</p>
+        </div>
+        <h3>Sntino Cleaners</h3>
+        <p class="project-desc">A dry-cleaning platform for a real business: customer accounts, online booking, order and admin dashboards, and email notifications when an order changes status.</p>
+        <ul class="chips" aria-label="Stack">
+          <li>Next.js 15</li>
+          <li>Supabase</li>
+          <li>Row Level Security</li>
+          <li>Server actions</li>
+        </ul>
+        <div class="project-links">
+          <a class="arrow-link quiet" href="https://github.com/wib3/sntino" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-top">
+          <span class="status status-build"><i aria-hidden="true"></i>In build</span>
+          <p class="mono-label">Health information system</p>
+        </div>
+        <h3>Hospital Management System</h3>
+        <p class="project-desc">A single-tenant system for Nigerian federal teaching hospitals, from registration through nursing, NHIA billing, pharmacy and lab — 12+ modules. Go for core workflows, FastAPI for HL7/FHIR interoperability.</p>
+        <ul class="chips" aria-label="Stack">
+          <li>Go</li>
+          <li>Python / FastAPI</li>
+          <li>HL7 / FHIR</li>
+        </ul>
+        <div class="project-links">
+          <a class="arrow-link quiet" href="https://github.com/cyber-gentle/hospital-management-system" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-top">
+          <span class="status status-community"><i aria-hidden="true"></i>Community</span>
+          <p class="mono-label">Language technology</p>
+        </div>
+        <h3>Igede Language SI</h3>
+        <p class="project-desc">A community project to document Igede and build technology around it — collecting and structuring language data first, toward an English ↔ Igede translator and chatbot.</p>
+        <ul class="chips" aria-label="Focus">
+          <li>Data collection</li>
+          <li>English ↔ Igede</li>
+          <li>Community-led</li>
+        </ul>
+        <div class="project-links">
+          <a class="arrow-link quiet" href="https://github.com/benjaminagogo1/Igede-language-SI-formerly-called-AI-" target="_blank" rel="noopener">Project <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-top">
+          <span class="status status-team"><i aria-hidden="true"></i>Team project</span>
+          <p class="mono-label">CLI helpdesk</p>
+        </div>
+        <h3>CampusFlow</h3>
+        <p class="project-desc">A Python command-line helpdesk for campus IT: ticket creation, automatic priority scoring, assignment, lifecycle tracking and reporting — with JSON storage and a unit-test suite.</p>
+        <ul class="chips" aria-label="Stack">
+          <li>Python</li>
+          <li>JSON storage</li>
+          <li>Tests</li>
+        </ul>
+        <div class="project-links">
+          <a class="arrow-link quiet" href="https://github.com/wib3/campusflow-roland" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="about" class="section wrap about" aria-labelledby="about-title">
+    <div class="about-copy">
+      <p class="eyebrow">About</p>
+      <h2 id="about-title">Backend first, but I ship the whole thing.</h2>
+      <p>I've built a multi-tenant laundry platform in Go, a dry-cleaning business app on Next.js and Supabase, a hospital system covering registration through NHIA claims, and a Python helpdesk that assigns and prioritises tickets. Different domains, same problem: model the data carefully, lock down access, and make the operator's screen tell the truth.</p>
+      <p>The unglamorous parts are the ones I care about — <strong>validation, sessions, printable receipts, CSV exports, tests that run without a database.</strong> That's usually where software earns trust.</p>
+    </div>
+
+    <div class="toolbox">
+      <p class="mono-label toolbox-title">Toolbox</p>
+      <dl>
+        <div><dt>Languages</dt><dd>Go · Python · TypeScript · SQL</dd></div>
+        <div><dt>Web</dt><dd>Next.js 15 · React 19 · Tailwind CSS</dd></div>
+        <div><dt>Data</dt><dd>PostgreSQL · SQLite · Supabase · RLS</dd></div>
+        <div><dt>Interfaces</dt><dd>REST · JSON APIs · HL7 / FHIR</dd></div>
+        <div><dt>Operations</dt><dd>Linux · Docker · Git</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="contact" class="section wrap" aria-labelledby="contact-title">
+    <div class="contact-panel">
+      <div class="contact-copy">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-title">Building something that has to hold up?</h2>
+        <p>Tell me what you're building — a new product, a system that's outgrown its first version, or a backend that needs a careful pair of eyes.</p>
+      </div>
+      <div class="contact-side">
+        <span id="email-text" class="email-text">ohealumeibewealth@gmail.com</span>
+        <div class="contact-buttons">
+          <button id="copy-email" class="btn btn-primary" type="button" data-email="ohealumeibewealth@gmail.com">Copy address</button>
+          <a class="btn btn-ghost" href="https://github.com/wib3" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="contact-meta">Nigeria · WAT (UTC+1)</p>
+        <span id="copy-status" class="sr-only" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap site-footer">
+  <span>© 2026 Wealth Ibe</span>
+  <span class="mono-label">One static page · no framework needed</span>
+</footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copy-email');
+    var emailEl = document.getElementById('email-text');
+    var status = document.getElementById('copy-status');
+    var timer = null;
+
+    if (!btn || !emailEl) return;
+
+    function setLabel(text) {
+      btn.textContent = text;
+      status.textContent = text === 'Copied' ? 'Email address copied' : text;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () {
+        btn.textContent = 'Copy address';
+        status.textContent = '';
+      }, 2400);
+    }
+
+    btn.addEventListener('click', function () {
+      var email = btn.getAttribute('data-email') || emailEl.textContent;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(function () {
+          setLabel('Copied');
+        }).catch(function () {
+          selectEmail();
+        });
+      } else {
+        selectEmail();
+      }
+
+      function selectEmail() {
+        try {
+          var range = document.createRange();
+          range.selectNodeContents(emailEl);
+          var selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          setLabel('Selected');
+        } catch (err) {
+          setLabel('Copy failed');
+        }
+      }
+    });
+  })();
+</script>
