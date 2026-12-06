@@ -43,8 +43,8 @@ git -C /home/sntino/campusflow-roland push -u origin profile-readiness
 ## 3. GitHub profile
 
 - [ ] Confirm ApexWash, Sntino and CampusFlow are public by opening them in a private browser window.
-- [ ] Do not link or publish the hospital or Igede repositories; they are private and not yours to open. The portfolio now marks them "private" with no source link.
-- [ ] Create a public repository named `wib3` (same as your username) and paste the contents of [`github-profile/README.md`](../github-profile/README.md) into its `README.md`.
+- [x] Keep the hospital and Igede repositories private and unlinked. The portfolio marks them "private" with no source link.
+- [x] Publish the profile README at https://github.com/wib3/wib3 — it renders at https://github.com/wib3. The repo already had a README, so its content was merged rather than discarded.
 - [ ] Pin ApexWash, Sntino and CampusFlow on your profile. Pin ApexWash first.
 - [ ] Add repository topics: `go`, `python`, `backend`, `rest-api`, `sqlite`, `nextjs`, `testing`.
 - [ ] Check the Actions tab: all three workflows should be green after the merge.
