@@ -1,0 +1,76 @@
+# Wealth Ibe
+
+**Backend & Full-Stack Engineer** · Nigeria (WAT, UTC+1)  
+ohealumeibewealth@gmail.com · [github.com/wib3](https://github.com/wib3) · [portfolio URL] · [LinkedIn URL]
+
+## Summary
+
+Backend-focused engineer who ships complete systems in Go and Python. Built and
+deployed a live multi-tenant operations platform with authenticated APIs,
+HMAC-signed sessions, relational schemas and automated tests. Comfortable across
+database design, Next.js front ends and GitHub Actions CI.
+
+## Skills
+
+**Languages:** Go, Python, TypeScript, SQL  
+**Data:** PostgreSQL, SQLite, Supabase, Row Level Security, schema design, indexes, migrations  
+**Web & APIs:** REST, JSON APIs, Next.js 15, React 19, FastAPI, HTML templates, Tailwind CSS  
+**Security:** bcrypt, HMAC-SHA256 session signing, JWT, IDOR/ownership checks  
+**Testing & delivery:** go test/httptest, Vitest, unittest, GitHub Actions, Docker, Linux, Git
+
+## Selected projects
+
+### ApexWash — multi-tenant laundry operations platform
+
+*Go, SQLite, HTML templates, HMAC sessions, GitHub Actions* · [Live](https://apexwash.onrender.com) · [Code](https://github.com/wib3/apexwash)
+
+- Designed a three-table SQLite schema (`users`, `services`, `orders`) with a foreign key and indexes; embedded the schema and apply it idempotently at startup.
+- Implemented dual customer/staff authentication with bcrypt password hashing and HMAC-SHA256-signed HttpOnly cookies; added ownership checks so receipts and API results are isolated per customer.
+- Built a protected JSON API (`GET /api/orders`), CSV accounting export and printable receipts in one Go service with no web framework.
+- Wrote 14 unit and HTTP integration tests against in-memory SQLite; added GitHub Actions running gofmt, go vet, `go test -race` and `go build`; documented the API with OpenAPI and a reproducible walkthrough.
+
+### Sntino Cleaners — dry-cleaning business platform
+
+*Next.js 15, React 19, TypeScript, Supabase, PostgreSQL* · [Code](https://github.com/wib3/sntino)
+
+- Customer accounts, online booking, customer and admin dashboards, and email notifications on order status changes.
+- Postgres schema with Row Level Security and five SQL migrations; Vitest unit tests; GitHub Actions CI for lint, typecheck and tests.
+
+### Hospital Management System — private team project
+
+*Go, Python/FastAPI, PostgreSQL, HL7/FHIR*
+
+- Single-tenant hospital system covering 12+ modules from registration through nursing, NHIA billing, pharmacy and laboratory.
+- Go core workflows with JWT authentication and permission middleware; FastAPI service for HL7/FHIR interoperability; integration tests against PostgreSQL in CI.
+- Private repository; architecture walkthrough available on request.
+
+### CampusFlow — campus helpdesk CLI
+
+*Python, JSON storage, unittest* · [Code](https://github.com/wib3/campusflow-roland)
+
+- Implemented ticket creation and validation, automatic priority scoring, assignment, lifecycle rules, search and reporting.
+- Built the JSON persistence layer and 45 unittest tests; added GitHub Actions CI.
+
+## Experience
+
+### Learn2Earn NG — Backend Engineering Trainee
+
+`[Month Year] – [Month Year or Present]` · `[Remote / City]`
+
+- Completed backend modules in Go and Python covering HTTP services, relational databases, authentication and automated testing.
+- Built and deployed the projects above; added CI and API documentation so the implementations can be verified.
+
+## Education
+
+`[Degree / Diploma]`, `[Institution]` — `[Year]`
+
+## Links
+
+- API contract: [openapi.yaml](https://github.com/wib3/apexwash/blob/main/openapi.yaml)
+- API walkthrough: [docs/api-walkthrough.md](https://github.com/wib3/apexwash/blob/main/docs/api-walkthrough.md)
+- Database schema: [schema.sql](https://github.com/wib3/apexwash/blob/main/schema.sql)
+
+---
+
+*Keep this to one page when exporting to PDF. Delete sections that do not apply,
+and replace every bracketed placeholder with real information.*

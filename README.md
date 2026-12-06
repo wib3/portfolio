@@ -8,6 +8,16 @@ required to edit.
 - `index.html` — the page itself. This is the source you edit.
 - `build.sh` — wraps the page into a standalone document at `public/index.html`.
 - `public/index.html` — generated; deploy this file (or the `public/` folder).
+- `docs/linkedin-profile.md` — ready-to-paste LinkedIn headline, About and experience bullets.
+- `docs/cv-draft.md` — one-page CV draft with placeholders.
+- `docs/submission-checklist.md` — push, deploy and profile steps that need your accounts.
+- `github-profile/README.md` — profile README for a public `wib3/wib3` repository.
+
+## Project evidence
+
+The portfolio links only public repositories. The hospital and Igede projects are
+private and appear as "private work" cards with no source link. The ApexWash case
+study links to its OpenAPI contract, schema and API walkthrough on GitHub.
 
 ## Preview
 
