@@ -1,5 +1,7 @@
 # Wealth Ibe — Portfolio
 
+Live: **https://wib3.github.io/portfolio/**
+
 A single-page portfolio for Wealth Ibe: dark, static, no framework, no build step
 required to edit.
 
@@ -31,8 +33,9 @@ Or just open `public/index.html` in a browser.
 
 ## Deploy
 
-- **GitHub Pages:** push `public/index.html` to a `gh-pages` branch, or copy it to
-  the root of a `wib3.github.io` repo.
+- **GitHub Pages:** every push to `main` runs
+  [`.github/workflows/pages.yml`](.github/workflows/pages.yml), which rebuilds
+  `public/index.html` and deploys it to https://wib3.github.io/portfolio/.
 - **Netlify / Cloudflare Pages / Vercel:** drag `public/` into the dashboard, or
   set the publish directory to `public` with no build command.
 

@@ -24,7 +24,7 @@ I work mainly in Go and Python, with TypeScript when the interface matters. I bu
 
 I care about the parts that don't demo well: validation, session security, database schemas, CSV exports and tests that run without a database. My public repos run GitHub Actions CI, and ApexWash is documented with an OpenAPI contract, schema and API walkthrough.
 
-Open to backend and full-stack engineering roles. The fastest way to see how I work is the ApexWash case study on my portfolio: [PORTFOLIO URL].
+Open to backend and full-stack engineering roles. The fastest way to see how I work is the ApexWash case study on my portfolio: https://wib3.github.io/portfolio/.
 ```
 
 ## Experience
@@ -69,7 +69,7 @@ modules and collaborative projects instead of "Learning software development".
 
 Add these in this order:
 
-1. Portfolio — `[PORTFOLIO URL]`
+1. Portfolio — https://wib3.github.io/portfolio/
 2. ApexWash live demo — https://apexwash.onrender.com
 3. ApexWash repository — https://github.com/wib3/apexwash
 4. GitHub profile — https://github.com/wib3

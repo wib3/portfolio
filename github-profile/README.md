@@ -15,5 +15,5 @@ worker on Supabase/Postgres.
 **Toolbox:** Go · Python · TypeScript · SQLite · PostgreSQL · Supabase · Next.js
 · FastAPI · Docker · Linux · GitHub Actions
 
-**Find me:** [Portfolio]([PORTFOLIO URL]) · [GitHub](https://github.com/wib3) ·
+**Find me:** [Portfolio](https://wib3.github.io/portfolio/) · [GitHub](https://github.com/wib3) ·
 [Email](mailto:ohealumeibewealth@gmail.com)
