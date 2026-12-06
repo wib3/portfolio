@@ -1,7 +1,7 @@
 # Wealth Ibe
 
 **Backend & Full-Stack Engineer** · Nigeria (WAT, UTC+1)  
-ohealumeibewealth@gmail.com · [github.com/wib3](https://github.com/wib3) · [wib3.github.io/portfolio](https://wib3.github.io/portfolio/) · [linkedin.com/in/wealth-ibe](https://www.linkedin.com/in/wealth-ibe/)
+ohealumeibewealth@gmail.com · [github.com/wib3](https://github.com/wib3) · [wealth-ibe.netlify.app](https://wealth-ibe.netlify.app/) · [linkedin.com/in/wealth-ibe](https://www.linkedin.com/in/wealth-ibe/)
 
 ## Summary
 

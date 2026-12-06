@@ -51,14 +51,15 @@ git -C /home/sntino/campusflow-roland push -u origin profile-readiness
 
 ## 4. Portfolio deployment
 
-Live at **https://wib3.github.io/portfolio/**. The repository is
-https://github.com/wib3/portfolio, and every push to `main` rebuilds and deploys
-`public/` through [`.github/workflows/pages.yml`](../.github/workflows/pages.yml).
+Live at **https://wealth-ibe.netlify.app/**. The repository is
+https://github.com/wib3/portfolio. Netlify builds and publishes `public/` from
+`netlify.toml` on every push to `main`; GitHub Pages remains a mirror at
+https://wib3.github.io/portfolio/.
 
 - [x] Create and push the portfolio repository.
-- [x] Enable GitHub Pages with workflow builds.
-- [x] Deploy and confirm the live URL returns the portfolio.
-- [x] Replace the `[PORTFOLIO URL]` placeholders in the LinkedIn, CV and profile drafts.
+- [x] Connect the repository to Netlify and confirm the live URL returns the portfolio.
+- [x] Keep GitHub Pages working as a mirror.
+- [x] Replace the `[PORTFOLIO URL]` placeholders in the LinkedIn, CV and profile drafts with the Netlify URL.
 - [ ] Open the deployed page at phone width and confirm there is no sideways scrolling.
 
 ## 5. LinkedIn

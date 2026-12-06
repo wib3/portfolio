@@ -1,6 +1,6 @@
 # Wealth Ibe — Portfolio
 
-Live: **https://wib3.github.io/portfolio/**
+Live: **https://wealth-ibe.netlify.app/**
 
 A single-page portfolio for Wealth Ibe: dark, static, no framework, no build step
 required to edit.
@@ -35,11 +35,12 @@ Or just open `public/index.html` in a browser.
 
 ## Deploy
 
-- **Netlify:** connect the GitHub repository; `netlify.toml` runs `sh build.sh`
-  and publishes `public/`. Deploys on every push to `main`.
+- **Netlify:** live at https://wealth-ibe.netlify.app/. The connected GitHub
+  repository runs `sh build.sh` from `netlify.toml` and publishes `public/` on
+  every push to `main`.
 - **GitHub Pages:** every push to `main` also runs
-  [`.github/workflows/pages.yml`](.github/workflows/pages.yml), which deploys to
-  https://wib3.github.io/portfolio/ (kept as a mirror until Netlify is verified).
+  [`.github/workflows/pages.yml`](.github/workflows/pages.yml), which deploys a
+  mirror at https://wib3.github.io/portfolio/.
 - **Other static hosts:** drag `public/` into the dashboard, or set the publish
   directory to `public` with no build command.
 
