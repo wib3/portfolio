@@ -44,7 +44,7 @@ February 2026 – Present · Nigeria
 
 ## Education
 
-- **BYU-Pathway Worldwide** — Degree program, in progress (virtual)
+- **BYU-Pathway Worldwide** — B.S. Software Development, in progress (October 2026 – October 2029, virtual)
 - **Secondary education** — completed
 
 ### Projects (add as a separate section if the training entry should stay short)
