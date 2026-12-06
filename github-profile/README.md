@@ -51,4 +51,5 @@ I build fast, reliable backend systems, full-stack web applications, and command
 
 - 🌐 **Portfolio:** [wib3.github.io/portfolio](https://wib3.github.io/portfolio/)
 - 💻 **GitHub:** [github.com/wib3](https://github.com/wib3)
+- 💼 **LinkedIn:** [linkedin.com/in/wealth-ibe](https://www.linkedin.com/in/wealth-ibe/)
 - ✉️ **Email:** [ohealumeibewealth@gmail.com](mailto:ohealumeibewealth@gmail.com)
