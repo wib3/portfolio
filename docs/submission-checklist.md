@@ -49,12 +49,16 @@ git -C /home/sntino/campusflow-roland push -u origin profile-readiness
 - [ ] Add repository topics: `go`, `python`, `backend`, `rest-api`, `sqlite`, `nextjs`, `testing`.
 - [ ] Check the Actions tab: all three workflows should be green after the merge.
 
-## 4. Deploy the portfolio
+## 4. Portfolio deployment
 
-The deployable file is `public/index.html` (rebuild after edits with `./build.sh`).
+Live at **https://wib3.github.io/portfolio/**. The repository is
+https://github.com/wib3/portfolio, and every push to `main` rebuilds and deploys
+`public/` through [`.github/workflows/pages.yml`](../.github/workflows/pages.yml).
 
-- [ ] Deploy `public/` to Netlify, Cloudflare Pages, or GitHub Pages. No build command is needed.
-- [ ] Replace `[PORTFOLIO URL]` in `docs/linkedin-profile.md`, `docs/cv-draft.md`, and `github-profile/README.md` with the live address.
+- [x] Create and push the portfolio repository.
+- [x] Enable GitHub Pages with workflow builds.
+- [x] Deploy and confirm the live URL returns the portfolio.
+- [x] Replace the `[PORTFOLIO URL]` placeholders in the LinkedIn, CV and profile drafts.
 - [ ] Open the deployed page at phone width and confirm there is no sideways scrolling.
 
 ## 5. LinkedIn
