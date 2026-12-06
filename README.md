@@ -38,9 +38,6 @@ Or just open `public/index.html` in a browser.
 - **Netlify:** live at https://wealth-ibe.netlify.app/. The connected GitHub
   repository runs `sh build.sh` from `netlify.toml` and publishes `public/` on
   every push to `main`.
-- **GitHub Pages:** every push to `main` also runs
-  [`.github/workflows/pages.yml`](.github/workflows/pages.yml), which deploys a
-  mirror at https://wib3.github.io/portfolio/.
 - **Other static hosts:** drag `public/` into the dashboard, or set the publish
   directory to `public` with no build command.
 
